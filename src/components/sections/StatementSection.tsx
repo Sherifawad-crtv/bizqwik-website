@@ -27,7 +27,7 @@ export function StatementSection() {
           <div data-st-anim className="grid will-change-[transform,opacity] h-full grid-rows-[auto_1fr] gap-y-20 min-[901px]:grid-cols-2 min-[901px]:grid-rows-1 min-[901px]:items-center min-[901px]:gap-y-0">
             <h2
               id="statement-title"
-              className="mx-auto max-w-[560px] px-6 pt-12 text-center font-display text-[clamp(2.5rem,1.4rem+3.4vw,4rem)] font-extrabold leading-[.96] tracking-[-.012em] min-[901px]:mx-0 min-[901px]:pl-[8%] min-[901px]:pt-0 min-[901px]:text-left"
+              className="mx-auto max-w-[560px] px-6 pt-12 text-center text-[clamp(2.5rem,1.4rem+3.4vw,4rem)] font-extrabold leading-[.96] tracking-[-.035em] min-[901px]:mx-0 min-[901px]:pl-[8%] min-[901px]:pt-0 min-[901px]:text-left"
             >
               {statement.line1}{" "}
               <span className="block">

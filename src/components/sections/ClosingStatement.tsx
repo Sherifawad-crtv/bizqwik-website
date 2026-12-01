@@ -11,7 +11,7 @@ export function ClosingStatement({ children }: { children: string }) {
     return node ? scrubWords(node, { from: 0.25 }) : undefined;
   }, []);
   return (
-    <p ref={el} className="max-w-[1100px] font-display text-[clamp(2rem,1rem+3.6vw,4.25rem)] font-extrabold leading-[1.04] tracking-[-.012em] text-balance">
+    <p ref={el} className="max-w-[1100px] text-[clamp(2rem,1rem+3.6vw,4.25rem)] font-extrabold leading-[1.04] tracking-[-.035em] text-balance">
       {children}
     </p>
   );

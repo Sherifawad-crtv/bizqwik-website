@@ -3,20 +3,12 @@ import localFont from "next/font/local";
 /*
  * Self-hosted (Latin subset, SIL OFL — licences sit next to the files).
  * Urbanist: headlines, names, prices, body. Variable 100–900, we use 500–800.
- * Bricolage Grotesque (opsz + wght variable, 200-800): the big titles only (hero, section headlines, the closing statement).
  * Space Mono: small uppercase labels, units, captions, eyebrows ONLY.
  */
 export const urbanist = localFont({
   src: "../assets/fonts/urbanist-latin-wght-normal.woff2",
   weight: "100 900",
   variable: "--font-urbanist",
-  display: "swap",
-});
-
-export const bricolage = localFont({
-  src: "../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2",
-  weight: "200 800",
-  variable: "--font-bricolage",
   display: "swap",
 });
 

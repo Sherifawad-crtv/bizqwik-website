@@ -10,7 +10,7 @@ export function AddonsSection() {
       <Container>
         <div data-reveal className="mb-10 max-w-3xl lg:mb-14">
           <span aria-hidden className="mb-4 block h-px bg-ink/15" />
-          <h2 id="add-ons-title" className="font-display text-[clamp(2rem,1.2rem+2.6vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-.012em] text-balance">
+          <h2 id="add-ons-title" className="text-[clamp(2rem,1.2rem+2.6vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-.03em] text-balance">
             {addonsIntro.heading}
           </h2>
           <p className="mt-4 text-[19px] leading-snug text-ink-muted">{addonsIntro.lede}</p>

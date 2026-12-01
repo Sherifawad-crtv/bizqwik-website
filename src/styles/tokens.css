@@ -94,7 +94,6 @@
 /* Font families are set by next/font in src/app/fonts.ts (self-hosted). */
 @theme inline {
   --font-sans: var(--font-urbanist), system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-urbanist), system-ui, sans-serif; /* big titles */
   --font-mono: var(--font-space-mono), ui-monospace, monospace;
   --font-hand: var(--font-caveat), "Bradley Hand", cursive;
 }

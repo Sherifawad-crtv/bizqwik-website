@@ -18,7 +18,7 @@ export function FaqSection() {
         <div className="grid gap-8 min-[901px]:grid-cols-[1fr_2.03fr] min-[901px]:gap-4">
           <div data-reveal className="min-[901px]:sticky min-[901px]:top-(--header-offset) min-[901px]:self-start">
             <span aria-hidden className="mb-4 block h-px bg-ink/15" />
-            <h2 id="faq-title" className="font-display text-[clamp(2rem,1.2rem+2.6vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-.012em] text-balance">
+            <h2 id="faq-title" className="text-[clamp(2rem,1.2rem+2.6vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-.03em] text-balance">
               {faqHeading}
             </h2>
           </div>

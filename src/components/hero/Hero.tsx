@@ -38,7 +38,7 @@ export function Hero() {
       >
         <h1
           id="hero-title"
-          className="font-display text-[clamp(2.5rem,0.8rem+4vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-.012em] text-balance"
+          className="text-[clamp(2.5rem,0.8rem+4vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-balance"
         >
           <span className="block">{hero.headline.line1}</span>
           <span className="block">

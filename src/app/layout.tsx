@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Motion } from "@/motion/Motion";
 import { SmoothScroll } from "@/motion/SmoothScroll";
-import { bricolage, caveat, spaceMono, urbanist } from "./fonts";
+import { caveat, spaceMono, urbanist } from "./fonts";
 import { brand, business, contact, seo } from "@/content";
 import "../styles/globals.css";
 
@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${urbanist.variable} ${bricolage.variable} ${spaceMono.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${urbanist.variable} ${spaceMono.variable} ${caveat.variable}`}>
       <body>
         <script
           type="application/ld+json"
