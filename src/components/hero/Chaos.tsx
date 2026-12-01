@@ -15,26 +15,6 @@ import { POLAROID } from "./phone";
 
 const SHADOW = "shadow-[0_14px_22px_-10px_rgba(26,23,38,.38),0_2px_4px_rgba(26,23,38,.14)]";
 
-/**
- * Clay: a lit, bumpy surface (feTurbulence run through a diffuse light, blended soft-light over the face so the
- * colour stays), plus a soft highlight on top edges and a darker belly. Sits over the face and its content.
- */
-const CLAY_BUMPS =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='c' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.03 .06' numOctaves='5' seed='7' result='n'/><feDiffuseLighting in='n' lighting-color='%23ffffff' surfaceScale='4.4'><feDistantLight azimuth='235' elevation='58'/></feDiffuseLighting></filter><rect width='100%25' height='100%25' filter='url(%23c)'/></svg>\")";
-const CLAY_GRAIN =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>\")";
-
-function ClayLayer() {
-  return (
-    <span
-      aria-hidden
-      data-clay
-      className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_4px_5px_rgba(255,255,255,.7),inset_0_-11px_14px_rgba(70,45,20,.26),inset_0_0_0_1px_rgba(255,255,255,.18)]"
-      style={{ backgroundImage: `${CLAY_BUMPS}, ${CLAY_GRAIN}`, backgroundSize: "240px 240px, 160px 160px", mixBlendMode: "soft-light" }}
-    />
-  );
-}
-
 interface ChaosProps {
   w: number;
   h: number;
@@ -63,7 +43,6 @@ function Chaos({ w, h, rot, torn, className = "", children }: ChaosProps) {
       <div data-chaos data-rot={rot} data-torn="" style={{ width: w, height: h }} className={`${base} [filter:drop-shadow(0_7px_7px_rgba(26,23,38,.2))_drop-shadow(0_1px_1.5px_rgba(26,23,38,.16))]`}>
         <div data-chaos-body className={`absolute inset-0 overflow-hidden rounded-[inherit] ${className}`}>
           {content}
-          <ClayLayer />
         </div>
       </div>
     );
@@ -71,14 +50,13 @@ function Chaos({ w, h, rot, torn, className = "", children }: ChaosProps) {
   return (
     <div data-chaos data-rot={rot} style={{ width: w, height: h }} className={`${base} overflow-hidden ${className}`}>
       {content}
-      <ClayLayer />
     </div>
   );
 }
 
 export function StickyNote() {
   return (
-    <Chaos w={196} h={150} rot={-6} className={`rounded-[16px] bg-[#f7e27a] ${SHADOW}`}>
+    <Chaos w={196} h={150} rot={-6} className={`rounded-[3px] bg-[#f7e27a] ${SHADOW}`}>
       <p className="p-[18px] font-hand text-[27px] leading-[1.02] text-[#4a4126]">Morning Karim — payouts due Thurs!!</p>
       <svg className="absolute bottom-3 left-[18px]" width="120" height="10" viewBox="0 0 120 10" fill="none" stroke="#b3402b" strokeWidth="2.4" strokeLinecap="round"><path d="M2 6c14-6 28 4 42-1s26 4 40-1 24 2 34-1" /></svg>
     </Chaos>
@@ -89,7 +67,7 @@ export function StickyNote() {
 export function Polaroid() {
   const { w, h, photo, pad } = POLAROID;
   return (
-    <Chaos w={w} h={h} rot={7} className={`rounded-[14px] bg-[#fdfcf8] ${SHADOW}`}>
+    <Chaos w={w} h={h} rot={7} className={`rounded-[3px] bg-[#fdfcf8] ${SHADOW}`}>
       <Image
         data-polaroid-photo
         src={founderDemo.avatar}
@@ -109,7 +87,7 @@ export function Polaroid() {
 
 export function CalendarStrip() {
   return (
-    <Chaos w={340} h={66} rot={-3} className={`rounded-[16px] bg-[#efe8d2] ${SHADOW}`}>
+    <Chaos w={340} h={66} rot={-3} className={`rounded-[2px] bg-[#efe8d2] ${SHADOW}`}>
       <div className="flex h-full items-center justify-between px-5 font-mono text-[14px] font-bold tracking-[.12em] text-[#6b6248]">
         {["SEP", "OCT", "NOV", "DEC", "JAN"].map((m) => (
           <span key={m}>{m}</span>
@@ -156,7 +134,7 @@ const CALC_KEYS = ["7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "-",
 
 export function Calculator() {
   return (
-    <Chaos w={134} h={196} rot={-8} className={`rounded-[24px] bg-[#d9d5cb] ${SHADOW}`}>
+    <Chaos w={134} h={196} rot={-8} className={`rounded-[14px] bg-[#d9d5cb] ${SHADOW}`}>
       <div className="m-3 rounded-md bg-[#c4d1a5] px-2 py-1.5 text-right font-mono text-[22px] font-bold leading-none text-[#2c3a1c] shadow-[inset_0_2px_4px_rgba(0,0,0,.25)]">365,700</div>
       <div className="grid grid-cols-4 gap-1.5 px-3">
         {CALC_KEYS.map((k, i) => (
@@ -174,7 +152,7 @@ export function Calculator() {
 
 export function Ledger() {
   return (
-    <Chaos w={176} h={210} rot={9} className={`rounded-[14px] bg-[#fbf8ef] ${SHADOW}`}>
+    <Chaos w={176} h={210} rot={9} className={`rounded-[3px] bg-[#fbf8ef] ${SHADOW}`}>
       <div className="absolute inset-0 bg-[repeating-linear-gradient(transparent_0_27px,#a9bfd8_27px_28px)] [background-position:0_34px]" />
       <span className="absolute inset-y-0 left-[26px] w-px bg-[#e08a8a]" />
       <div className="relative pl-[34px] pr-3 pt-3 font-hand text-[23px] leading-[28px] text-[#2f3a55]">
@@ -191,9 +169,9 @@ export function Ledger() {
 
 export function Clipboard() {
   return (
-    <Chaos w={152} h={206} rot={-7} className={`rounded-[18px] bg-[#b8894f] ${SHADOW}`}>
+    <Chaos w={152} h={206} rot={-7} className={`rounded-[9px] bg-[#b8894f] ${SHADOW}`}>
       <span className="absolute left-1/2 top-[6px] h-[22px] w-[64px] -translate-x-1/2 rounded-[5px] bg-[#9c9ba3] shadow-[0_2px_0_rgba(0,0,0,.25)]" />
-      <div className="absolute inset-x-[12px] bottom-[12px] top-[24px] rounded-[14px] bg-[#fdfcf8] px-2.5 pt-3.5">
+      <div className="absolute inset-x-[12px] bottom-[12px] top-[24px] rounded-[3px] bg-[#fdfcf8] px-2.5 pt-3.5">
         <p className="font-mono text-[9px] font-bold tracking-[.1em] text-[#6b6b66]">SIGN-IN</p>
         {Array.from({ length: 7 }).map((_, i) => (
           <div key={i} className="mt-[11px] flex items-center gap-2">
@@ -208,7 +186,7 @@ export function Clipboard() {
 
 export function PunchCard() {
   return (
-    <Chaos w={204} h={120} rot={10} className={`rounded-[18px] bg-[#d9b98c] ${SHADOW}`}>
+    <Chaos w={204} h={120} rot={10} className={`rounded-[8px] bg-[#d9b98c] ${SHADOW}`}>
       <p className="px-4 pt-3 font-mono text-[11px] font-bold tracking-[.1em] text-[#6a4e2a]">CLASS CARD · 10 SESSIONS</p>
       <div className="mt-2.5 grid grid-cols-5 gap-x-3 gap-y-3 px-4">
         {Array.from({ length: 10 }).map((_, i) => (
@@ -232,7 +210,7 @@ export function Spreadsheet() {
     ["Oct", "587,4", "221,7", "365", "FINAL"],
   ];
   return (
-    <Chaos w={304} h={200} rot={-4} className={`rounded-[14px] bg-white ${SHADOW}`}>
+    <Chaos w={304} h={200} rot={-4} className={`rounded-[6px] bg-white ${SHADOW}`}>
       <div className="flex h-[22px] items-center bg-[#1d6f42] px-2.5 font-sans text-[10px] font-semibold text-white">revenue_FINAL_v7 (2).xlsx</div>
       <div className="grid grid-cols-[22px_repeat(5,1fr)] font-sans text-[10px] text-[#333]">
         <span className="h-[20px] bg-[#e6e6e6]" />
