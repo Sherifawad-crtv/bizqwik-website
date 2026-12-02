@@ -56,11 +56,14 @@ export default function BookPage() {
               {contact.email}
             </a>
             <p className="mt-2 text-[14px] text-ink-muted">{business.oneLine}</p>
+            <a href={booking.embedUrl} target="_blank" rel="noreferrer" className="mt-3 hidden min-h-11 items-center text-[14px] font-semibold text-ink-muted underline underline-offset-4 hover:text-ink lg:inline-flex">
+              Calendar not showing? Open it in a new tab
+            </a>
           </div>
         </section>
 
         {/* The booking widget fills this frame; it scrolls inside it. */}
-        <section aria-label="Choose a time" className="relative min-h-[760px] overflow-hidden rounded-[28px] border border-line bg-surface lg:min-h-0">
+        <section aria-label="Choose a time" className="relative min-h-[320px] overflow-hidden rounded-[28px] border border-line bg-surface lg:min-h-0">
           <BookingFrame src={booking.embedUrl} title="Book a call with Bizqwik" />
         </section>
       </main>
