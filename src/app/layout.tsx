@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               email: contact.email,
               telephone: "+201000401407",
               areaServed: "EG",
-              address: { "@type": "PostalAddress", streetAddress: business.street, addressLocality: `${business.area}, ${business.city}`, addressCountry: "EG" },
+              address: { "@type": "PostalAddress", addressLocality: `${business.area}, ${business.city}`, addressCountry: "EG" },
             }),
           }}
         />
