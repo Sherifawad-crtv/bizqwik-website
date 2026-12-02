@@ -2,7 +2,6 @@
 
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import type { FeatureId } from "@/content";
-import { isLite } from "@/motion/device";
 
 /*
  * The four phone scenes are most of the page's DOM and code, and sit far below the first screen. They are split into
@@ -24,7 +23,7 @@ function Ready({ onReady }: { onReady: () => void }) {
   return null;
 }
 
-/** On capable devices the scenes also mount in the background once the page has settled, one per idle period, so the cost is not paid mid-scroll. */
+/** The scenes also mount in the background once the page has settled, one per idle period, so the cost is not paid mid-scroll. */
 const IDLE_AFTER_MS = 3500;
 const IDLE_STEP_MS = 1800;
 
@@ -46,13 +45,11 @@ export function LazyDemo({ id, order, onMounted }: { id: FeatureId; order: numbe
     );
     io.observe(el);
     let timer: number | undefined;
-    if (!isLite()) {
-      const mountWhenIdle = () => {
-        const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1));
-        idle(() => setMount(true));
-      };
-      timer = window.setTimeout(mountWhenIdle, IDLE_AFTER_MS + order * IDLE_STEP_MS);
-    }
+    const mountWhenIdle = () => {
+      const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1));
+      idle(() => setMount(true));
+    };
+    timer = window.setTimeout(mountWhenIdle, IDLE_AFTER_MS + order * IDLE_STEP_MS);
     return () => {
       io.disconnect();
       window.clearTimeout(timer);

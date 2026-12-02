@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Motion } from "@/motion/Motion";
-import { LITE_SCRIPT } from "@/motion/device";
 import { SmoothScroll } from "@/motion/SmoothScroll";
 import { caveat, spaceMono, urbanist } from "./fonts";
 import { brand, business, contact, seo } from "@/content";
@@ -32,10 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${urbanist.variable} ${spaceMono.variable} ${caveat.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: LITE_SCRIPT }} />
-      </head>
+    <html lang="en" className={`${urbanist.variable} ${spaceMono.variable} ${caveat.variable}`}>
       <body>
         <script
           type="application/ld+json"
