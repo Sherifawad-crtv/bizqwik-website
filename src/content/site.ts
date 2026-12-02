@@ -36,11 +36,17 @@ export const nav: { label: string; href: `#${SectionId}` }[] = [
   { label: "FAQ", href: "#faq" },
 ];
 
+/** Our own booking page (/book), which embeds the Zoho Calendar slot booking. */
+export const booking = {
+  path: "/book",
+  embedUrl: "https://calendar.zoho.com/zc/view/slot-booking/0801123c05276c2d7f6aff6d140593c700006359d361d8a90ebf450e76855f85883f4dabf6fc3d6cf33caa2d08cdd9830ff928f03fc06201ac6b5bade781bd9f",
+} as const;
+
 export const cta = {
-  primary: { label: "Talk to us", href: "#contact" },
+  primary: { label: "Talk to us", href: "/book" },
   secondary: { label: "See plans", href: "#plans" },
   /** The navbar's single button (desktop bar and mobile menu). */
-  nav: { label: "Talk to us", href: "#contact" },
+  nav: { label: "Talk to us", href: "/book" },
 } satisfies Record<string, Link>;
 
 export const seo = {
