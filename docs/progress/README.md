@@ -83,3 +83,4 @@ Convention (same as the app repo, `Sherifawad-crtv/bizqwik`):
 - [0064](0064-2026-11-26-benefit-illustrations.md) New clay illustrations for the benefit cards
 - [0065](0065-2026-11-26-bottom-fade.md) Bottom fade above the browser bar on phones
 - [0066](0066-2026-11-26-duotone-orbit-icons.md) Duotone bold icons in the statement section
+- [0069](0069-2026-12-02-performance.md) Performance for older phones

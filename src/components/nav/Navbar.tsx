@@ -137,14 +137,14 @@ export function Navbar() {
             {/* Logo: wordmark (wide) → emblem tile (narrow, desktop). */}
             <a ref={logo} href="#top" aria-label="Bizqwik, back to top" className="relative block h-14 w-[132px] shrink-0 lg:absolute lg:left-0 lg:top-0 lg:w-[148px]">
               <span ref={wordmark} className="absolute inset-y-0 left-0 flex items-center">
-                <Image src="/brand/wordmark.png" alt="Bizqwik" width={1712} height={396} priority className="h-[30px] w-auto lg:h-[34px]" />
+                <Image src="/brand/wordmark.png" alt="Bizqwik" width={1712} height={396} priority sizes="150px" className="h-[30px] w-auto lg:h-[34px]" />
               </span>
               <span
                 ref={tile}
                 aria-hidden
                 className="absolute left-0 top-0 hidden size-14 items-center justify-center rounded-[20px] bg-surface opacity-0 shadow-float lg:flex lg:bg-surface/72 lg:shadow-none lg:backdrop-blur-lg lg:backdrop-saturate-150"
               >
-                <Image src="/brand/mark.png" alt="" width={386} height={403} className="h-7 w-auto" />
+                <Image src="/brand/mark.png" alt="" width={386} height={403} sizes="32px" className="h-7 w-auto" />
               </span>
             </a>
 

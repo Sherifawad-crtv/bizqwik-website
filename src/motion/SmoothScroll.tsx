@@ -5,15 +5,18 @@ import "lenis/dist/lenis.css";
 import { useEffect } from "react";
 import { gsap, ScrollTrigger } from "./gsap";
 import { setLenis } from "./lenis";
+import { isLite } from "./device";
 import { smoothScroll } from "./tokens";
 
 /**
  * Lenis smooth scroll driven by GSAP's ticker, so scroll and every
  * ScrollTrigger animation share one clock (no drift, no double rAF loops).
- * Skipped entirely for visitors who prefer reduced motion: native scroll.
+ * Skipped entirely for visitors who prefer reduced motion, on touch screens (native scroll is smoother there and costs
+ * nothing) and on lite devices: native scroll.
  */
 export function SmoothScroll() {
   useEffect(() => {
+    if (isLite() || window.matchMedia("(pointer: coarse)").matches) return;
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     let lenis: Lenis | null = null;
     let tick: ((time: number) => void) | null = null;

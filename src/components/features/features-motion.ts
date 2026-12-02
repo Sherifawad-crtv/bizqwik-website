@@ -30,27 +30,46 @@ function showFinal(root: HTMLElement) {
   set("[data-swap-b]", { opacity: 1 });
 }
 
+/** What `FeatureList` holds: panels are attached one by one, when each phone scene has mounted (see `LazyDemo`). */
+export type FeatureMotion = { attach: (panel: HTMLElement) => void; stop: () => void };
+
 /**
  * Every feature row plays the shared way (docs/MOTION.md): its demo plays once when its panel scrolls into
  * view, holds the finished frame, and plays again on Replay. The text block of each row fades in and its
  * divider draws when the row is on screen. Reduced motion: no playback, every demo shows its finished state.
+ *
+ * The phone scenes mount lazily (they are most of the page's DOM), so the motion is attached per panel, once its
+ * scene exists: `attach(panel)` builds that panel's timeline then. The row text and Replay are wired up front.
  */
-export function initFeatureMotion(root: HTMLElement): () => void {
+export function initFeatureMotion(root: HTMLElement): FeatureMotion {
   const mm = gsap.matchMedia();
   const all = <T extends Element>(sel: string) => Array.from(root.querySelectorAll<T>(sel));
 
-  mm.add("(prefers-reduced-motion: reduce)", () => showFinal(root));
+  // `attach` before the media query has run (or while it is rebuilding) waits here.
+  const pending: HTMLElement[] = [];
+  let attachNow: ((panel: HTMLElement) => void) | null = null;
+  const attached = new Set<HTMLElement>();
 
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    attachNow = (panel) => showFinal(panel);
+    pending.splice(0).forEach((p) => attachNow!(p));
+    attached.forEach((p) => showFinal(p));
+    return () => {
+      attachNow = null;
+    };
+  });
+
+  mm.add("(prefers-reduced-motion: no-preference)", (context) => {
     const css = getComputedStyle(root);
     const token = (n: string) => css.getPropertyValue(n).trim();
     const colors: Colors = { green: token("--color-green-fg"), violet: token("--color-primary"), ink: token("--color-ink"), muted: token("--color-ink-muted"), pressed: token("--color-primary-pressed") };
 
     const timelines = new Map<Element, TL>();
-    const triggers = all<HTMLElement>("[data-panel]").map((panel) => {
-      const demo = panel.querySelector<HTMLElement>("[data-demo]")!;
-      const stage = demo.querySelector<HTMLElement>("[data-stage]")!;
-      const inner = stage.querySelector<HTMLElement>("[data-inner]")!;
+    const buildPanel = (panel: HTMLElement) => {
+      const demo = panel.querySelector<HTMLElement>("[data-demo]");
+      const stage = demo?.querySelector<HTMLElement>("[data-stage]");
+      const inner = stage?.querySelector<HTMLElement>("[data-inner]");
+      if (!demo || !stage || !inner || timelines.has(panel)) return;
       const q: Q = {
         one: <T extends HTMLElement>(sel: string) => stage.querySelector<T>(sel)!,
         all: <T extends HTMLElement>(sel: string) => Array.from(stage.querySelectorAll<T>(sel)),
@@ -63,8 +82,11 @@ export function initFeatureMotion(root: HTMLElement): () => void {
       // entrance is seen when the row arrives (otherwise the finished scene sits there and then snaps back to start).
       tl.time(0.05, false).time(0, false);
       timelines.set(panel, tl);
-      return playOnView(panel, () => replay(tl));
-    });
+      playOnView(panel, () => replay(tl));
+    };
+    attachNow = (panel) => context.add(() => buildPanel(panel));
+    pending.splice(0).forEach((p) => attachNow!(p));
+    attached.forEach((p) => attachNow!(p));
 
     // The text block of each row: fades in and its divider draws left to right when the row is on screen
     // (192px inside the top and bottom edges, as in the reference), and both reverse when it leaves.
@@ -104,12 +126,19 @@ export function initFeatureMotion(root: HTMLElement): () => void {
     ScrollTrigger.addEventListener("refresh", remeasure);
 
     return () => {
+      attachNow = null;
       ScrollTrigger.removeEventListener("refresh", remeasure);
       root.removeEventListener("click", onClick);
-      triggers.forEach((t) => t.kill());
       stopToggles.forEach((stop) => stop());
     };
   });
 
-  return () => mm.revert();
+  return {
+    attach: (panel) => {
+      attached.add(panel);
+      if (attachNow) attachNow(panel);
+      else pending.push(panel);
+    },
+    stop: () => mm.revert(),
+  };
 }

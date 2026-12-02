@@ -5,18 +5,8 @@ import { Container } from "@/components/layout/layout";
 import { Icon } from "@/components/ui/Icon";
 import { ReplayButton } from "@/components/ui/ReplayButton";
 import { features, type FeatureId } from "@/content";
-import { BusinessPhone } from "./business-app";
-import { BrandPhone } from "./brand-app";
-import { CoachPhone } from "./coach-app";
-import { FrontDeskPhone } from "./frontdesk-app";
-import { initFeatureMotion } from "./features-motion";
-
-const DEMOS: Record<FeatureId, () => React.JSX.Element> = {
-  business: BusinessPhone,
-  frontdesk: FrontDeskPhone,
-  coaches: CoachPhone,
-  clients: BrandPhone,
-};
+import { initFeatureMotion, type FeatureMotion } from "./features-motion";
+import { LazyDemo } from "./LazyDemo";
 
 /** Phone panels hold a demo laid out at this size (px) and scaled to fit, so every panel has the same height. */
 const DESIGN_W = 480;
@@ -32,6 +22,10 @@ const FULL: Partial<Record<FeatureId, true>> = { business: true, frontdesk: true
  */
 export function FeatureList() {
   const root = useRef<HTMLElement>(null);
+  const motion = useRef<FeatureMotion | null>(null);
+  const mounted = useRef<HTMLElement[]>([]);
+  /** A phone scene has mounted: hand its panel to the motion (or hold it until the motion exists). */
+  const attach = (panel: HTMLElement) => (motion.current ? motion.current.attach(panel) : mounted.current.push(panel));
 
   useEffect(() => {
     const el = root.current;
@@ -41,10 +35,13 @@ export function FeatureList() {
       for (const e of entries) (e.target as HTMLElement).style.setProperty("--s", String(Math.min(1, e.contentRect.width / DESIGN_W)));
     });
     el.querySelectorAll("[data-panel]").forEach((p) => fit.observe(p));
-    const stop = initFeatureMotion(el);
+    const m = initFeatureMotion(el);
+    motion.current = m;
+    mounted.current.splice(0).forEach((p) => m.attach(p));
     return () => {
       fit.disconnect();
-      stop?.();
+      motion.current = null;
+      m.stop();
     };
   }, []);
 
@@ -52,8 +49,7 @@ export function FeatureList() {
     <section ref={root} id="apps" aria-label="Features" className="mt-(--header-offset) pb-24 lg:pb-40">
       <Container>
         <div className="flex flex-col gap-4 max-[900px]:gap-16">
-          {features.map((f) => {
-            const Demo = DEMOS[f.id];
+          {features.map((f, i) => {
             return (
               <div key={f.id} className="flex flex-col gap-4 min-[901px]:grid min-[901px]:grid-cols-[1fr_2.03fr] min-[1441px]:grid-cols-[1fr_1.4fr]">
                 {/* Desktop: one sticky column. Stacked (under 901px): the wrapper disappears and everything scrolls normally. */}
@@ -82,7 +78,7 @@ export function FeatureList() {
                 >
                   <div className="contents max-[900px]:absolute max-[900px]:left-1/2 max-[900px]:top-0 max-[900px]:ml-[calc(-240px*var(--s,.8))] max-[900px]:flex max-[900px]:origin-top-left max-[900px]:items-center max-[900px]:justify-center max-[900px]:pb-20 max-[900px]:pt-5 max-[900px]:[scale:var(--s,.75)] max-[900px]:w-[480px] max-[900px]:h-[650px]">
                     <div data-demo={f.id} className={`w-full max-[900px]:w-[440px] max-[900px]:max-w-none ${FULL[f.id] ? "max-w-none" : "max-w-[520px]"}`}>
-                      <Demo />
+                      <LazyDemo id={f.id} order={i} onMounted={attach} />
                     </div>
                   </div>
                   <ReplayButton className="absolute bottom-4 right-4 z-10" />

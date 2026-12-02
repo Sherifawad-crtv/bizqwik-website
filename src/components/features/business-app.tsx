@@ -552,7 +552,7 @@ export function Chrome({ tabs = BUSINESS_TABS, themed = false }: { tabs?: Tab[];
 
       <div data-navfade aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-30" style={{ height: 126, backgroundImage: `linear-gradient(to bottom, transparent, ${bg} 78%)` }} />
       <div data-navbar className="absolute inset-x-0 z-40 flex items-center justify-center gap-3 px-4" style={{ bottom: 26 }}>
-        <div className="relative flex h-16 items-center gap-1.5 overflow-hidden rounded-full border border-white/55 bg-surface/55 px-1.5 shadow-[0_14px_34px_rgba(26,23,38,.18),inset_0_1px_0_rgba(255,255,255,.7)] backdrop-blur-[28px] backdrop-saturate-[1.8]">
+        <div className="relative flex h-16 items-center gap-1.5 overflow-hidden rounded-full border border-white/55 bg-surface/55 px-1.5 shadow-[0_14px_34px_rgba(26,23,38,.18),inset_0_1px_0_rgba(255,255,255,.7)] backdrop-blur-[16px]">
           <span data-nav-ind aria-hidden className={`absolute left-1.5 top-[6px] size-[50px] rounded-full ${themed ? "bg-[color-mix(in_srgb,var(--app-brand)_16%,transparent)]" : "bg-primary-tint-strong"}`} />
           {tabs.map((t, i) => (
             <span key={t.key} data-tab={t.key} className={`relative grid size-[50px] shrink-0 place-items-center rounded-full ${i === 0 ? (themed ? "text-[var(--app-brand)]" : "text-primary-pressed") : "text-ink-muted"}`}>
@@ -643,9 +643,11 @@ export function PhoneFrame({ children, aside, width = PAGE_W, height = PAGE_H }:
       <div
         data-phone
         data-inner
-        className="relative mx-auto [--pw:289] max-[900px]:[--pw:268] [filter:drop-shadow(0_26px_36px_rgba(26,23,38,.18))]"
+        className="relative mx-auto [--pw:289] max-[900px]:[--pw:268]"
         style={{ width: "calc(var(--pw) * 1px)", aspectRatio: `${FRAME.w} / ${FRAME.h}` }}
       >
+        {/* A static soft shadow under the frame (a `filter: drop-shadow` on the phone would be re-rendered every frame the app inside animates). */}
+        <span aria-hidden className="pointer-events-none absolute inset-x-[1%] inset-y-[1%] rounded-[calc(var(--pw)*1px*.15)] shadow-[0_26px_36px_-6px_rgba(26,23,38,.2)]" />
         {/* The screen sits where the frame's transparent screen is; the app is built 390 pt wide and scaled to it. */}
         <div
           className="absolute overflow-hidden bg-paper"

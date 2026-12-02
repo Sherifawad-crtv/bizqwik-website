@@ -1,4 +1,5 @@
 import { gsap, ScrollTrigger } from "@/motion/gsap";
+import { isLite } from "@/motion/device";
 import { duration, ease, gap, stagger } from "@/motion/tokens";
 import { DESIGN, FRAME_MARGIN, POLAROID, SCATTER, SCREEN, type PieceId } from "./phone";
 
@@ -27,6 +28,11 @@ const fmt = (n: number) => n.toLocaleString("en-US");
  * Reduced motion: no pin, no scrub. The finished screen is shown as-is.
  */
 export function initHeroMotion(root: HTMLElement): () => void {
+  // Lite devices get the finished hero (as for reduced motion): no pin, no scrub, no blur filters.
+  if (isLite()) {
+    root.dataset.ready = "true";
+    return () => {};
+  }
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: reduce)", () => {
