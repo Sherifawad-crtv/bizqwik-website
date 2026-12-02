@@ -120,11 +120,8 @@
 button, summary { -webkit-tap-highlight-color: transparent; }
 
 /* Lite devices (set before first paint by the script in the root layout, see motion/device.ts): no backdrop blur anywhere
-   (the glass becomes a more opaque flat fill), no soft filters. The look stays; the GPU work goes. */
+   (the glass keeps its own translucent fill, just without the blur). The look stays; the GPU work goes. */
 html[data-lite] * {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-}
-html[data-lite] [class*="bg-surface/"] {
-  background-color: color-mix(in srgb, var(--color-surface) 94%, transparent) !important;
 }
