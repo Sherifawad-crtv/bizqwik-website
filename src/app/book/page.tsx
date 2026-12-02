@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { booking, business, contact } from "@/content";
+import { BookingFrame } from "./BookingFrame";
 
 export const metadata: Metadata = {
   title: "Book a call | Bizqwik",
@@ -14,6 +15,9 @@ const COVER = ["A walk through the apps", "Which plan fits your studio", "How se
 export default function BookPage() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-[1280px] flex-col px-4 pb-4 text-ink sm:px-6">
+      {/* Open the connection to Zoho while the page itself renders. */}
+      <link rel="preconnect" href="https://calendar.zoho.com" />
+      <link rel="dns-prefetch" href="https://calendar.zoho.com" />
       <header className="flex h-[68px] shrink-0 items-center justify-between">
         <Link href="/" aria-label="Bizqwik, back to home">
           <Image src="/brand/wordmark.png" alt="Bizqwik" width={1712} height={396} priority sizes="150px" className="h-[30px] w-auto" />
@@ -57,12 +61,7 @@ export default function BookPage() {
 
         {/* The booking widget fills this frame; it scrolls inside it. */}
         <section aria-label="Choose a time" className="relative min-h-[760px] overflow-hidden rounded-[28px] border border-line bg-surface lg:min-h-0">
-          <iframe
-            src={booking.embedUrl}
-            title="Book a call with Bizqwik"
-            loading="lazy"
-            className="absolute inset-0 size-full border-0"
-          />
+          <BookingFrame src={booking.embedUrl} title="Book a call with Bizqwik" />
         </section>
       </main>
     </div>
