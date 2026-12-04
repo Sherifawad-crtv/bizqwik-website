@@ -9,3 +9,5 @@
 **Search Console.** Domain property `bizqwik.com` created (covers www and bare). Verification TXT record not yet saved in GoDaddy DNS (owner to click Save), then Verify, then submit `https://www.bizqwik.com/sitemap.xml`.
 
 **Search Console verification.** The DNS TXT route was blocked, so the URL-prefix property `https://www.bizqwik.com/` is verified with Google's HTML file, `public/google2300e4135df07fca.html`. Keep the file: removing it un-verifies the property.
+
+**Two small metadata fixes.** (1) `/about` title was "About Bizqwik | Bizqwik" (brand twice); now "About us | Bizqwik". The on-page heading is unchanged. (2) `/foundation` was both blocked in `robots.txt` and `noindex`; a robots block stops crawlers reading the `noindex`, so the block is removed and the `noindex` stays. Nothing visible changes.

@@ -5,7 +5,7 @@ import { articleBySlug } from "@/content";
 
 const a = articleBySlug("about");
 
-export const metadata: Metadata = { title: `${a.title} | Bizqwik`, description: a.intro, alternates: { canonical: a.path }, ...pageSocial(`${a.title} | Bizqwik`, a.intro, a.path) };
+export const metadata: Metadata = { title: "About us | Bizqwik", description: a.intro, alternates: { canonical: a.path }, ...pageSocial("About us | Bizqwik", a.intro, a.path) };
 
 export default function Page() {
   return <ArticlePage a={a} />;
