@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Box, Container } from "@/components/layout/layout";
 import { Button } from "@/components/ui/Button";
-import { brand, business, closing, contact, contactSection, cta } from "@/content";
+import { brand, business, closing, contact, contactSection, cta, landingPages } from "@/content";
 import { ClosingStatement } from "./ClosingStatement";
 
 const YEAR = new Date().getFullYear();
@@ -36,13 +36,18 @@ export function ClosingSection() {
             <span>
               © {YEAR} {brand.name}
             </span>
-            <nav aria-label="Footer" className="flex gap-6 md:justify-center">
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-6 md:justify-center">
               <Link href="/support" className="inline-flex min-h-11 items-center font-medium text-white/80 transition-colors duration-(--dur-instant) ease-standard hover:text-white">
                 Support
               </Link>
               <Link href="/privacy" className="inline-flex min-h-11 items-center font-medium text-white/80 transition-colors duration-(--dur-instant) ease-standard hover:text-white">
                 Privacy
               </Link>
+              {landingPages.map((l) => (
+                <Link key={l.slug} href={l.path} className="inline-flex min-h-11 items-center font-medium text-white/80 transition-colors duration-(--dur-instant) ease-standard hover:text-white">
+                  {l.navLabel}
+                </Link>
+              ))}
             </nav>
             <span className="md:text-right">
               {business.area}, {business.city}, {business.country}

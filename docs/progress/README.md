@@ -88,3 +88,10 @@ Convention (same as the app repo, `Sherifawad-crtv/bizqwik`):
 - [0071](0071-2026-12-02-address-heliopolis-only.md) Address: Heliopolis, Cairo only
 - [0067](0067-2026-12-01-bricolage-titles.md) Bricolage Grotesque for the big titles
 - [0072](0072-2026-12-04-seo-code.md) SEO, code side
+- [0073](0073-2026-12-04-page-share-metadata.md) Per-page share metadata (og:url, title, card)
+- [0074](0074-2026-12-04-search-landing-pages.md) Two search landing pages (pilates, gyms)
+- [0075](0075-2026-12-04-launch-and-www-canonical.md) Launch, and www as the one main address
+- [0076](0076-2026-12-04-arabic-pages-and-links.md) Arabic landing pages, hreflang, footer links
+- [0077](0077-2026-12-04-search-result-icon.md) Site icon sizes Google accepts
+- [0078](0078-2026-12-04-brand-entity-and-arabic-terms.md) Brand entity (Arabic name, What is Bizqwik FAQ) and Arabic gym terms
+- [0079](0079-2026-12-04-more-landing-pages.md) Five more landing pages (yoga, check-in, InstaPay, memberships, buyer's guide), English and Arabic

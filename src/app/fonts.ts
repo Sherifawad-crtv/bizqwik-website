@@ -38,3 +38,12 @@ export const caveat = localFont({
   display: "swap",
   preload: false,
 });
+
+/** Arabic pages only (/ar/...): Cairo variable, Arabic subset, SIL OFL. Used as the first family on those pages; the Latin fonts stay for everything else. */
+export const cairo = localFont({
+  src: "../assets/fonts/cairo-arabic-wght-normal.woff2",
+  weight: "200 1000",
+  variable: "--font-cairo",
+  display: "swap",
+  preload: false,
+});

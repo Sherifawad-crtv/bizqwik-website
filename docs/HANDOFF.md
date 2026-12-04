@@ -4,7 +4,7 @@ Written 2026-12-04. Read this first, then `docs/progress/README.md` (one note pe
 
 ## 1. The project
 Marketing site for **Bizqwik**, a B2B system for fitness studios and gyms in Egypt (classes, members, check-in, payments, coach payouts). Five connected apps: founder, accountant, front desk, coaches, branded client app.
-- Repo `Sherifawad-crtv/bizqwik-website`, work branch **`claude/nice-faraday-4v6b7t`** (commit and push there; no PRs unless asked). Production domain `https://bizqwik.com`.
+- Repo `Sherifawad-crtv/bizqwik-website`, work branch **`claude/nice-faraday-4v6b7t`** (commit and push there; no PRs unless asked). Production domain `https://www.bizqwik.com` (the bare `bizqwik.com` redirects to it in Vercel; canonicals, sitemap and structured data use www).
 - Stack: Next.js 16 App Router (static pages), React 19, Tailwind v4, GSAP (+ScrollTrigger, SplitText, CustomEase), Lenis smooth scroll, `@solar-icons/react`. Fonts self-hosted in `src/assets/fonts` (Urbanist body and UI, Space Mono small labels, Caveat hero props, Bricolage Grotesque for big titles).
 - Checks to run before every commit: `npx tsc --noEmit`, `npx oxlint src`, `npm run check:content`, `npm run check:motion` (no raw ease strings or duration numbers outside `src/motion`), `npx next build`.
 - Route groups: `(site)` landing + floating navbar (and `/foundation`, an internal style guide, noindex); `(support)` support hub and policy pages (About, Contact, Privacy, Refund & Cancellation, Delivery); `/book` our booking page; `not-found.tsx`.
@@ -37,7 +37,7 @@ Our branded frame with the Zoho Calendar slot-booking embed (`booking.embedUrl` 
 
 ## 6. SEO state (note `docs/progress/0072`, keywords `docs/SEO-KEYWORDS.md`)
 - **The site is closed to search on purpose until launch.** `src/lib/seo.ts`: indexing opens only when `VERCEL_ENV=production` AND `SITE_INDEXABLE=true` (set in Vercel Production, then redeploy). Until then `noindex, nofollow` on every page and `robots.txt` = `Disallow: /`.
-- Done: robots + sitemap generators, canonicals on `https://bizqwik.com`, title "Bizqwik | Fitness studio management software in Egypt", JSON-LD (Organization, WebSite, SoftwareApplication with the two public prices, FAQPage), real 404 page, alt texts, `/foundation` noindex.
+- Done: robots + sitemap generators, canonicals on `https://www.bizqwik.com`, title "Bizqwik | Fitness studio management software in Egypt", JSON-LD (Organization, WebSite, SoftwareApplication with the two public prices, FAQPage), real 404 page, alt texts, `/foundation` noindex.
 - Keyword research (no volumes available): Egypt-modified terms are open (weak local competition); generic head terms are not winnable. Planned next: two pages (`/pilates-studio-software`, `/gym-management-software-egypt`), check volumes in Google Keyword Planner, Search Console after launch. **Arabic keywords/pages not done** (biggest gap).
 - Plugins offered for install: SearchFit SEO, SEO Audit (the user installed them; skills `searchfit-seo:*`, `seo-audit:*`).
 

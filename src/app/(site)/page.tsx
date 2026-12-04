@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import { homeJsonLd } from "@/lib/seo";
+import { seo } from "@/content";
+import { homeJsonLd, pageSocial } from "@/lib/seo";
 import { FeatureList } from "@/components/features/FeatureList";
 import { Hero } from "@/components/hero/Hero";
 import { BenefitsSection } from "@/components/sections/BenefitsSection";
@@ -9,7 +10,7 @@ import { FaqSection } from "@/components/plans/FaqSection";
 import { PlansSection } from "@/components/plans/PlansSection";
 import { StatementSection } from "@/components/sections/StatementSection";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = { alternates: { canonical: "/" }, ...pageSocial(seo.title, seo.description, "/") };
 
 /** The landing outline (docs/PLAN-landing-outline.md): hero, dark statement, cards, feature stage, brief sections, closing. */
 export default function Home() {
