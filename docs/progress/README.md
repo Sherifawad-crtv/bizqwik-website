@@ -86,3 +86,4 @@ Convention (same as the app repo, `Sherifawad-crtv/bizqwik`):
 - [0069](0069-2026-12-02-performance.md) Performance for older phones
 - [0070](0070-2026-12-02-booking-page.md) Booking page (/book)
 - [0071](0071-2026-12-02-address-heliopolis-only.md) Address: Heliopolis, Cairo only
+- [0067](0067-2026-12-01-bricolage-titles.md) Bricolage Grotesque for the big titles
