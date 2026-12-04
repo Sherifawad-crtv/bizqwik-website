@@ -42,7 +42,7 @@ Our branded frame with the Zoho Calendar slot-booking embed (`booking.embedUrl` 
 - Plugins offered for install: SearchFit SEO, SEO Audit (the user installed them; skills `searchfit-seo:*`, `seo-audit:*`).
 
 ## 7. Performance (note `0069`)
-Measured with 6x CPU throttling in headless Chromium. Kept: lazy phone scenes (DOM at load 2,619 to ~900 nodes, HTML 365 KB to 157 KB), static shadow on the phone instead of an animated `drop-shadow` filter, right-sized logo images. Not touched on purpose: hero pin/scrub/blur, Lenis, backdrop blur. Next candidates (look unchanged): cheaper hero blur radii, bundle size (~0.8 MB JS decoded), `will-change`. A real-device Chrome DevTools recording on the old Android would show what remains.
+Measured with 6x CPU throttling in headless Chromium. Kept: lazy phone scenes (DOM at load 2,619 to ~900 nodes, HTML 365 KB to 157 KB), right-sized logo images. (A static shadow in place of the phone's `drop-shadow` filter was tried and reverted: it left a pale halo around the bezel.) Not touched on purpose: hero pin/scrub/blur, Lenis, backdrop blur. Next candidates (look unchanged): cheaper hero blur radii, bundle size (~0.8 MB JS decoded), `will-change`. A real-device Chrome DevTools recording on the old Android would show what remains.
 
 ## 8. Design decisions worth knowing
 - Clay 3D illustrations in the benefit cards come from the "Website" page of the Figma file **Bizqwik Launch Visuals** (transparent WebP, quality 95, `unoptimized` so Next does not recompress). Own background-removal attempts looked dirty; use the Figma cut-outs.

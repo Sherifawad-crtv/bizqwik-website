@@ -643,11 +643,9 @@ export function PhoneFrame({ children, aside, width = PAGE_W, height = PAGE_H }:
       <div
         data-phone
         data-inner
-        className="relative mx-auto [--pw:289] max-[900px]:[--pw:268]"
+        className="relative mx-auto [--pw:289] max-[900px]:[--pw:268] [filter:drop-shadow(0_26px_36px_rgba(26,23,38,.18))]"
         style={{ width: "calc(var(--pw) * 1px)", aspectRatio: `${FRAME.w} / ${FRAME.h}` }}
       >
-        {/* A static soft shadow under the frame (a `filter: drop-shadow` on the phone would be re-rendered every frame the app inside animates). */}
-        <span aria-hidden className="pointer-events-none absolute inset-x-[1%] inset-y-[1%] rounded-[calc(var(--pw)*1px*.15)] shadow-[0_26px_36px_-6px_rgba(26,23,38,.2)]" />
         {/* The screen sits where the frame's transparent screen is; the app is built 390 pt wide and scaled to it. */}
         <div
           className="absolute overflow-hidden bg-paper"
