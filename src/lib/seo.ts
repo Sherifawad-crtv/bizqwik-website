@@ -8,7 +8,7 @@ import { articles, booking, brand, business, contact, faq, landingPages, plans, 
  * a production build without the variable all stay `noindex` and `Disallow: /`. The pages are static, so changing the
  * variable needs a new deployment. See docs/progress/0072.
  */
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bizqwik.com";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizqwik.com";
 export const isIndexable = process.env.VERCEL_ENV === "production" && process.env.SITE_INDEXABLE === "true";
 
 export const robotsMeta = isIndexable ? { index: true, follow: true } : { index: false, follow: false };
