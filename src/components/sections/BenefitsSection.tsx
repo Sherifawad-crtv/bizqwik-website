@@ -22,7 +22,7 @@ export function BenefitsSection() {
           {benefits.map((b, i) => (
             <li key={b.title} data-reveal>
               <Box className="flex h-full flex-col p-6 lg:p-8">
-                <h3 className="text-[28px] font-extrabold leading-tight tracking-[-.02em]">{b.title}</h3>
+                <h3 className="font-display text-[28px] font-extrabold leading-tight tracking-[-.012em]">{b.title}</h3>
                 <p className="mt-3 max-w-md text-[17px] leading-snug text-ink-muted">{b.line}</p>
                 <div className="mt-6 flex flex-1 items-end">
                   <Image {...ART[i]} alt="" unoptimized className="h-auto w-full" />

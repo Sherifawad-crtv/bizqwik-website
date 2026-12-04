@@ -56,7 +56,7 @@ export function FeatureList() {
                 <div data-accordion className="contents min-[901px]:sticky min-[901px]:top-(--header-offset) min-[901px]:mb-(--header-offset) min-[901px]:block min-[901px]:self-start">
                   <div data-head>
                     <span data-rule aria-hidden className="mb-4 block h-px bg-ink/15" />
-                    <h3 className="text-[28px] font-extrabold leading-[1.05] tracking-[-.025em]">{f.title}</h3>
+                    <h3 className="font-display text-[28px] font-extrabold leading-[1.05] tracking-[-.012em]">{f.title}</h3>
                   </div>
                   {f.bullets.length > 0 && (
                   <ul className="mt-5 max-w-[26rem] max-[900px]:mb-4 max-[900px]:mt-1">

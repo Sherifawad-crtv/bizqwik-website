@@ -32,7 +32,7 @@ export default function BookPage() {
 
       <main id="main" className="grid flex-1 gap-4 lg:grid-cols-[minmax(0,360px)_1fr]">
         <section className="flex flex-col rounded-[28px] border border-line bg-surface p-6 lg:p-8" aria-labelledby="book-title">
-          <h1 id="book-title" className="text-[clamp(2rem,1.4rem+2vw,3rem)] font-extrabold leading-[1.05] tracking-[-.03em]">
+          <h1 id="book-title" className="font-display text-[clamp(2rem,1.4rem+2vw,3rem)] font-extrabold leading-[1.05] tracking-[-.012em]">
             Book a call
           </h1>
           <p className="mt-3 text-[17px] leading-snug text-ink-muted">Pick a time. We&apos;ll walk you through the apps and set up your studio with you.</p>
