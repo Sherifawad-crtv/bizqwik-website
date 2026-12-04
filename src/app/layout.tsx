@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   description: seo.description,
   icons: {
     icon: [
+      /* Google shows a site icon in results only if it is a square, at least 48 px and a multiple of 48 (48, 96, 144...). */
+      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96.png", sizes: "96x96", type: "image/png" },
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
     ],
