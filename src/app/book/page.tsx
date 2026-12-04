@@ -7,6 +7,7 @@ import { BookingFrame } from "./BookingFrame";
 export const metadata: Metadata = {
   title: "Book a call | Bizqwik",
   description: "Pick a time to talk to Bizqwik about your studio.",
+  alternates: { canonical: "/book" },
 };
 
 const COVER = ["A walk through the apps", "Which plan fits your studio", "How setup works"];

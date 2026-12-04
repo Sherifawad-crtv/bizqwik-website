@@ -2,12 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Motion } from "@/motion/Motion";
 import { SmoothScroll } from "@/motion/SmoothScroll";
 import { bricolage, caveat, spaceMono, urbanist } from "./fonts";
-import { brand, business, contact, seo } from "@/content";
+import { JsonLd } from "@/components/JsonLd";
+import { brand, seo } from "@/content";
+import { robotsMeta, siteJsonLd, siteUrl } from "@/lib/seo";
 import "../styles/globals.css";
 
 export const metadata: Metadata = {
-  // Absolute base for the share image URLs. Swap for the real domain when it is set (brief GAP: domain).
-  metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+  // The production origin: canonicals, share images and the sitemap are absolute URLs built from it (lib/seo.ts).
+  metadataBase: new URL(siteUrl),
   title: seo.title,
   description: seo.description,
   icons: {
@@ -17,10 +19,10 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
-  openGraph: { title: seo.title, description: seo.description, siteName: brand.name, type: "website", locale: "en_EG" },
+  openGraph: { title: seo.title, description: seo.description, siteName: brand.name, type: "website", locale: "en_EG", url: "/" },
   twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
-  // Foundation stage only — remove when the real page ships.
-  robots: { index: false, follow: false },
+  // Closed until launch; opens with SITE_INDEXABLE=true on the production deployment (lib/seo.ts).
+  robots: robotsMeta,
 };
 
 export const viewport: Viewport = {
@@ -33,21 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${urbanist.variable} ${bricolage.variable} ${spaceMono.variable} ${caveat.variable}`}>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: brand.name,
-              description: seo.description,
-              email: contact.email,
-              telephone: "+201000401407",
-              areaServed: "EG",
-              address: { "@type": "PostalAddress", addressLocality: `${business.area}, ${business.city}`, addressCountry: "EG" },
-            }),
-          }}
-        />
+        <JsonLd data={siteJsonLd} />
         <SmoothScroll />
         <Motion />
         {children}

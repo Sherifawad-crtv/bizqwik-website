@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { MotionGallery } from "./MotionGallery";
+
+export const metadata: Metadata = { title: "Style guide | Bizqwik", robots: { index: false, follow: false } };
 
 /*
  * Living style guide for the design foundation. Not part of the product page:

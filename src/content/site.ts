@@ -49,9 +49,9 @@ export const cta = {
 } satisfies Record<string, Link>;
 
 export const seo = {
-  title: "Bizqwik | One system. Your whole studio.",
+  title: "Bizqwik | Fitness studio management software in Egypt",
   description:
-    "Run classes, members, coach payouts and payments from one system built for fitness studios. Five connected apps. Plans from 1,290 EGP a month.",
+    "Studio management software for fitness studios and gyms in Egypt: classes, members, check-in, payments and coach payouts in one system. Plans from 1,290 EGP a month.",
 } as const;
 
 export const microcopy = {
