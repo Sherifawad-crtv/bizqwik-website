@@ -5,6 +5,11 @@ export const faqHeading = "Questions studio owners ask.";
 
 export const faq: FaqItem[] = [
   {
+    question: "What is Bizqwik?",
+    answer:
+      "Bizqwik (بيزكويك) is management software for fitness studios and gyms in Egypt: classes, members, QR check-in, payments and coach payouts in one system, with a branded app for your members.",
+  },
+  {
     question: "How does pricing work?",
     answer: "Each plan has one monthly price in EGP, excluding 14% VAT, which is added on the invoice. Enterprise is priced on request.",
   },

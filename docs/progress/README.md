@@ -93,3 +93,4 @@ Convention (same as the app repo, `Sherifawad-crtv/bizqwik`):
 - [0075](0075-2026-12-04-launch-and-www-canonical.md) Launch, and www as the one main address
 - [0076](0076-2026-12-04-arabic-pages-and-links.md) Arabic landing pages, hreflang, footer links
 - [0077](0077-2026-12-04-search-result-icon.md) Site icon sizes Google accepts
+- [0078](0078-2026-12-04-brand-entity-and-arabic-terms.md) Brand entity (Arabic name, What is Bizqwik FAQ) and Arabic gym terms

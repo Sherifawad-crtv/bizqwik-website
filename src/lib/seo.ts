@@ -38,6 +38,8 @@ export const siteJsonLd = [
     "@type": "Organization",
     "@id": abs("/#organization"),
     name: brand.name,
+    alternateName: ["بيزكويك"],
+    disambiguatingDescription: "Bizqwik (بيزكويك) is management software for fitness studios and gyms in Egypt.",
     url: siteUrl,
     logo: abs("/apple-touch-icon.png"),
     description: seo.description,
