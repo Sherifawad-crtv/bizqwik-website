@@ -94,3 +94,4 @@ Convention (same as the app repo, `Sherifawad-crtv/bizqwik`):
 - [0076](0076-2026-12-04-arabic-pages-and-links.md) Arabic landing pages, hreflang, footer links
 - [0077](0077-2026-12-04-search-result-icon.md) Site icon sizes Google accepts
 - [0078](0078-2026-12-04-brand-entity-and-arabic-terms.md) Brand entity (Arabic name, What is Bizqwik FAQ) and Arabic gym terms
+- [0079](0079-2026-12-04-more-landing-pages.md) Five more landing pages (yoga, check-in, InstaPay, memberships, buyer's guide), English and Arabic
