@@ -1,4 +1,4 @@
-import { articles, booking, brand, business, contact, faq, plans, seo } from "@/content";
+import { articles, booking, brand, business, contact, faq, landingPages, plans, seo, type LandingPage } from "@/content";
 
 /**
  * Search-engine settings in one place.
@@ -26,6 +26,7 @@ export const sitemapPaths: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: booking.path, priority: 0.8 },
   { path: "/support", priority: 0.5 },
+  ...landingPages.map((l) => ({ path: l.path, priority: 0.9 })),
   ...articles.map((a) => ({ path: a.path, priority: 0.4 })),
 ];
 
@@ -73,5 +74,22 @@ export const homeJsonLd = [
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+  },
+];
+
+/** A landing page: its FAQ and a breadcrumb, from the same content the page shows. */
+export const pageJsonLd = (page: LandingPage) => [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: brand.name, item: abs("/") },
+      { "@type": "ListItem", position: 2, name: page.h1, item: abs(page.path) },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
   },
 ];

@@ -9,3 +9,4 @@ export * from "./contact";
 export * from "./features";
 export * from "./sections";
 export * from "./support";
+export * from "./landing";

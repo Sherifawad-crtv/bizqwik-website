@@ -4,6 +4,7 @@
  */
 import { addonGroups } from "../src/content/addons.ts";
 import { faq } from "../src/content/faq.ts";
+import { landingPages } from "../src/content/landing.ts";
 import { plans } from "../src/content/plans.ts";
 
 const fail: string[] = [];
@@ -21,7 +22,7 @@ check(!/\d/.test(enterprise.replace('"priceEgpMonthly":null', "")), "Enterprise 
 const addons = JSON.stringify(addonGroups);
 check(!/\d|EGP|coming soon/i.test(addons), "add-ons: no prices, numbers or 'coming soon'");
 
-const copy = JSON.stringify([plans, faq, addonGroups]);
+const copy = JSON.stringify([plans, faq, addonGroups, landingPages]);
 check(!/discount|free trial|testimonial|cancel anytime|most popular/i.test(copy), "forbidden claims found in copy");
 
 if (fail.length) {
