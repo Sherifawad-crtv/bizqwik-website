@@ -13,6 +13,12 @@ export const isIndexable = process.env.VERCEL_ENV === "production" && process.en
 
 export const robotsMeta = isIndexable ? { index: true, follow: true } : { index: false, follow: false };
 
+/** Share data for one page (og:url, title, description, card), so an inner page never inherits the home page's. */
+export const pageSocial = (title: string, description: string, path: string) => ({
+  openGraph: { title, description, siteName: brand.name, type: "website" as const, locale: "en_EG", url: path },
+  twitter: { card: "summary_large_image" as const, title, description },
+});
+
 const abs = (path: string) => new URL(path, siteUrl).toString();
 
 /** Every page meant to rank, for the sitemap. The style guide (/foundation) is left out on purpose. */

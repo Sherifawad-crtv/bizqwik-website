@@ -88,3 +88,4 @@ Convention (same as the app repo, `Sherifawad-crtv/bizqwik`):
 - [0071](0071-2026-12-02-address-heliopolis-only.md) Address: Heliopolis, Cairo only
 - [0067](0067-2026-12-01-bricolage-titles.md) Bricolage Grotesque for the big titles
 - [0072](0072-2026-12-04-seo-code.md) SEO, code side
+- [0073](0073-2026-12-04-page-share-metadata.md) Per-page share metadata (og:url, title, card)

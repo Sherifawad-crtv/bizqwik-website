@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reach, Tiles } from "@/components/support/parts";
+import { pageSocial } from "@/lib/seo";
 import { articles, supportHub } from "@/content";
 
 export const metadata: Metadata = {
   title: "Support | Bizqwik",
   description: "Help and policies for Bizqwik: contact us, refunds and cancellation, privacy and delivery.",
   alternates: { canonical: "/support" },
+  ...pageSocial("Support | Bizqwik", "Help and policies for Bizqwik: contact us, refunds and cancellation, privacy and delivery.", "/support"),
 };
 
 /** The help-centre front page: a two-tone greeting, quick links as pills, and the article tiles. */

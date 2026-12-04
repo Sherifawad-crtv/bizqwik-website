@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { booking, business, contact } from "@/content";
+import { pageSocial } from "@/lib/seo";
 import { BookingFrame } from "./BookingFrame";
 
 export const metadata: Metadata = {
   title: "Book a call | Bizqwik",
   description: "Pick a time to talk to Bizqwik about your studio.",
   alternates: { canonical: "/book" },
+  ...pageSocial("Book a call | Bizqwik", "Pick a time to talk to Bizqwik about your studio.", "/book"),
 };
 
 const COVER = ["A walk through the apps", "Which plan fits your studio", "How setup works"];

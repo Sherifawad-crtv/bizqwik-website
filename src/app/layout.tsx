@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
-  openGraph: { title: seo.title, description: seo.description, siteName: brand.name, type: "website", locale: "en_EG", url: "/" },
+  openGraph: { title: seo.title, description: seo.description, siteName: brand.name, type: "website", locale: "en_EG" },
   twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
   // Closed until launch; opens with SITE_INDEXABLE=true on the production deployment (lib/seo.ts).
   robots: robotsMeta,
