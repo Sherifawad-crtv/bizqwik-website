@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { articles, business } from "@/content";
+import { articles, business, landingPages } from "@/content";
 
 const YEAR = new Date().getFullYear();
 const link = "transition-colors duration-(--dur-instant) ease-standard hover:text-ink";
@@ -34,6 +34,11 @@ export function SupportShell({ children }: { children: ReactNode }) {
             <Link href="/" className={link}>
               Bizqwik
             </Link>
+            {landingPages.map((l) => (
+              <Link key={l.slug} href={l.path} className={link}>
+                {l.navLabel}
+              </Link>
+            ))}
             {articles.map((a) => (
               <Link key={a.slug} href={a.path} className={link}>
                 {a.title.replace(" Policy", "")}

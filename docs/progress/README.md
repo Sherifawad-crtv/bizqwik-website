@@ -91,3 +91,4 @@ Convention (same as the app repo, `Sherifawad-crtv/bizqwik`):
 - [0073](0073-2026-12-04-page-share-metadata.md) Per-page share metadata (og:url, title, card)
 - [0074](0074-2026-12-04-search-landing-pages.md) Two search landing pages (pilates, gyms)
 - [0075](0075-2026-12-04-launch-and-www-canonical.md) Launch, and www as the one main address
+- [0076](0076-2026-12-04-arabic-pages-and-links.md) Arabic landing pages, hreflang, footer links

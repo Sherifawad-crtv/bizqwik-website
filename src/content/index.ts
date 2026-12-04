@@ -10,3 +10,4 @@ export * from "./features";
 export * from "./sections";
 export * from "./support";
 export * from "./landing";
+export * from "./landing-ar";

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Motion } from "@/motion/Motion";
 import { SmoothScroll } from "@/motion/SmoothScroll";
-import { bricolage, caveat, spaceMono, urbanist } from "./fonts";
+import { bricolage, caveat, cairo, spaceMono, urbanist } from "./fonts";
 import { JsonLd } from "@/components/JsonLd";
 import { brand, seo } from "@/content";
 import { robotsMeta, siteJsonLd, siteUrl } from "@/lib/seo";
@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${urbanist.variable} ${bricolage.variable} ${spaceMono.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${urbanist.variable} ${bricolage.variable} ${spaceMono.variable} ${caveat.variable} ${cairo.variable}`}>
       <body>
         <JsonLd data={siteJsonLd} />
         <SmoothScroll />

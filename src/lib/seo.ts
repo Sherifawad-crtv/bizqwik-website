@@ -1,4 +1,4 @@
-import { articles, booking, brand, business, contact, faq, landingPages, plans, seo, type LandingPage } from "@/content";
+import { articles, booking, brand, business, contact, faq, landingPages, landingPagesAr, plans, seo, type LandingPage } from "@/content";
 
 /**
  * Search-engine settings in one place.
@@ -14,8 +14,8 @@ export const isIndexable = process.env.VERCEL_ENV === "production" && process.en
 export const robotsMeta = isIndexable ? { index: true, follow: true } : { index: false, follow: false };
 
 /** Share data for one page (og:url, title, description, card), so an inner page never inherits the home page's. */
-export const pageSocial = (title: string, description: string, path: string) => ({
-  openGraph: { title, description, siteName: brand.name, type: "website" as const, locale: "en_EG", url: path },
+export const pageSocial = (title: string, description: string, path: string, locale = "en_EG") => ({
+  openGraph: { title, description, siteName: brand.name, type: "website" as const, locale, url: path },
   twitter: { card: "summary_large_image" as const, title, description },
 });
 
@@ -27,6 +27,7 @@ export const sitemapPaths: { path: string; priority: number }[] = [
   { path: booking.path, priority: 0.8 },
   { path: "/support", priority: 0.5 },
   ...landingPages.map((l) => ({ path: l.path, priority: 0.9 })),
+  ...landingPagesAr.map((l) => ({ path: l.path, priority: 0.9 })),
   ...articles.map((a) => ({ path: a.path, priority: 0.4 })),
 ];
 
@@ -77,6 +78,13 @@ export const homeJsonLd = [
   },
 ];
 
+/** Canonical plus hreflang for a landing page and its twin in the other language (each page lists both, and itself). */
+export const landingAlternates = (page: LandingPage) => {
+  const en = page.lang === "en" ? page.path : page.altPath;
+  const ar = page.lang === "ar" ? page.path : page.altPath;
+  return { canonical: page.path, languages: { en, ar, "x-default": en } };
+};
+
 /** A landing page: its FAQ and a breadcrumb, from the same content the page shows. */
 export const pageJsonLd = (page: LandingPage) => [
   {
@@ -90,6 +98,7 @@ export const pageJsonLd = (page: LandingPage) => [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: page.lang,
     mainEntity: page.faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
   },
 ];
