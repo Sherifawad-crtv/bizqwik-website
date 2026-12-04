@@ -7,3 +7,5 @@
 **Fix.** `siteUrl` default in `src/lib/seo.ts` is now `https://www.bizqwik.com`, so every canonical, sitemap URL, og:url and JSON-LD id matches the address visitors and Google actually reach. No redirect or domain setting was changed. `NEXT_PUBLIC_SITE_URL` is not set in Vercel, so the default applies.
 
 **Search Console.** Domain property `bizqwik.com` created (covers www and bare). Verification TXT record not yet saved in GoDaddy DNS (owner to click Save), then Verify, then submit `https://www.bizqwik.com/sitemap.xml`.
+
+**Search Console verification.** The DNS TXT route was blocked, so the URL-prefix property `https://www.bizqwik.com/` is verified with Google's HTML file, `public/google2300e4135df07fca.html`. Keep the file: removing it un-verifies the property.
